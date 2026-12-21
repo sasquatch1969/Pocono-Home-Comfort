@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pocono Home Comfort | Heating and Air Conditioning in the Poconos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Residential heating and air conditioning maintenance, repair, and replacement in the Poconos. Locally owned and operated by Stephen Short.">
+<style>
+:root{--ink:#14304a;--ink2:#3d566d;--bg:#f4f8fa;--card:#fff;--line:#d3dee6;--teal:#17707f;--teal-d:#0f5560;--amber:#f0b04a;--on-teal:#fff;--on-amber:#14304a;--hero:#14304a;--hero-t:#fff;--hero-s:#d6e4ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8f1f7;--ink2:#a9bccb;--bg:#0f1a24;--card:#16252f;--line:#2b3f4e;--teal:#4fb5c6;--teal-d:#7ccfdc;--on-teal:#0b1a22;--hero:#0b2236;--hero-s:#b7cadb}}
+:root[data-theme="dark"]{--ink:#e8f1f7;--ink2:#a9bccb;--bg:#0f1a24;--card:#16252f;--line:#2b3f4e;--teal:#4fb5c6;--teal-d:#7ccfdc;--on-teal:#0b1a22;--hero:#0b2236;--hero-s:#b7cadb}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.2;margin:0 0 .6em;color:var(--ink)}
+h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.15rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--teal-d)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-weight:700;font-size:1.05rem;line-height:1.1}
+.logo {
+    display: block;
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.menu-btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 13px;font:inherit;font-size:.95rem;min-height:44px}
+nav ul{list-style:none;margin:0;padding:0;display:none;flex-direction:column;border-top:1px solid var(--line)}
+nav.open ul{display:flex}
+nav a{display:block;padding:13px 4px;text-decoration:none;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line)}
+nav a[aria-current="page"]{color:var(--teal-d);box-shadow:inset 4px 0 0 var(--amber);padding-left:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent;font:inherit;font-weight:700;cursor:pointer}
+.btn-call{background:var(--amber);color:var(--on-amber)}
+.btn-main{background:var(--teal);color:var(--on-teal)}
+.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+.hero{background:var(--hero);color:var(--hero-t);padding:42px 0 46px}
+.hero h1{color:var(--hero-t);font-size:2.2rem}
+.hero p{color:var(--hero-s);font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.cta .btn{flex:1 1 200px}
+main{min-height:60vh}
+section.s{padding:36px 0}
+.grid{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin-bottom:.35em}.card p{margin:0;color:var(--ink2)}
+.ph {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  height: 380px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.note{border-left:4px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:0 10px 10px 0;color:var(--ink2)}
+label{display:block;font-weight:600;margin:14px 0 5px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--ink2);border-radius:8px;padding:11px 12px;min-height:46px}
+textarea{min-height:110px}
+.opt{font-weight:400;color:var(--ink2)}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+#ok{display:none;border:2px solid var(--teal);border-radius:12px;padding:18px;background:var(--card)}
+#ok:focus{outline:3px solid var(--amber)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--ink2);font-size:.95rem}
+footer a{margin-right:14px}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);z-index:30}
+.sticky .btn{flex:1}
+.page{display:none}.page.on{display:block}
+@media(min-width:760px){
+body{padding-bottom:0}.sticky{display:none}
+.menu-btn{display:none}
+nav ul{display:flex!important;flex-direction:row;gap:4px;border:0}
+nav a{border:0;padding:10px 12px}
+nav a[aria-current="page"]{box-shadow:inset 0 -4px 0 var(--amber);padding-left:12px}
+.bar{flex-wrap:wrap}.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.two.form{grid-template-columns:1.4fr 1fr}
+.hero h1{font-size:2.8rem}.cta .btn{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+ <div class="bar">
+    <a class="brand" href="#home">
+        <img
+            class="logo"
+            src="pocono-home-comfort-logo.webp"
+            alt="Pocono Home Comfort Veteran Owned"
+        >
+    </a>
+</div>
+  <nav id="nav" aria-label="Main">
+   <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#maintenance">Maintenance agreements</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact &amp; service area</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<!-- HOME -->
+<div class="page" id="p-home" data-title="Pocono Home Comfort | Heating and Air Conditioning in the Poconos">
+ <div class="hero"><div class="wrap">
+  <h1>Experienced service. Clear explanations. Comfortable homes.</h1>
+  <p>Pocono Home Comfort provides residential heating and air conditioning maintenance, repair, and replacement in the Poconos. Locally owned and operated by Stephen Short.</p>
+  <div class="cta">
+   <a class="btn btn-call" href="tel:+15705800709">Call (570) 580-0709</a>
+   <a class="btn btn-ghost" href="#contact">Request service</a>
+  </div>
+ </div></div>
+ <section class="s"><div class="wrap">
+  <h2>Heating and air conditioning services</h2>
+  <div class="grid c3">
+   <div class="card"><h3>Maintenance</h3><p>Seasonal tune-ups that help your system run safely and reliably.</p></div>
+   <div class="card"><h3>Repairs</h3><p>Diagnosis and repair of heating and cooling problems, explained in plain language.</p></div>
+   <div class="card"><h3>Equipment replacement</h3><p>Help choosing and installing new heating and cooling equipment for your home.</p></div>
+  </div>
+  <p style="margin-top:20px"><a href="#services">See all services</a> or <a href="#maintenance">learn about maintenance agreements</a>.</p>
+ </div></section>
+</div>
+
+<!-- SERVICES -->
+<div class="page" id="p-services" data-title="Heating and AC Services in the Poconos | Pocono Home Comfort">
+ <section class="s"><div class="wrap">
+  <h1>Heating and air conditioning services in the Poconos</h1>
+  <p>We work on residential homes and light commercial buildings. Every visit includes a clear explanation of what we found and your options.</p>
+  <div class="grid c3">
+   <div class="card"><h3>Maintenance</h3><p>Inspection, cleaning, and tune-ups for heating and cooling systems.</p></div>
+   <div class="card"><h3>Repairs</h3><p>Troubleshooting and repair when your system isn’t heating or cooling properly.</p></div>
+   <div class="card"><h3>Equipment replacement</h3><p>Guidance on options, sizing, and installation of replacement equipment.</p></div>
+  </div>
+  <h2 style="margin-top:32px">Equipment We Service</h2>
+  <div class="grid c2" style="margin-top:14px">
+   <div class="card"><h3>Heating</h3><p>Natural gas & propane furnaces, electric heat, heat pumps</p></div>
+   <div class="card"><h3>Cooling</h3><p>Central air conditioning, ductless mini-split systems, heat pumps</p></div>
+  </div>
+  <div class="cta"><a class="btn btn-main" href="#contact">Request service</a><a class="btn btn-call" href="tel:+15705800709">Call (570) 580-0709</a></div>
+ </div></section>
+</div>
+
+<!-- MAINTENANCE -->
+<div class="page" id="p-maintenance" data-title="Heating and AC Maintenance Agreements | Pocono Home Comfort">
+ <section class="s"><div class="wrap">
+  <h1>Maintenance agreements for Pocono homes</h1>
+  <p>Regular maintenance helps keep heating and air conditioning systems running reliably. Our maintenance agreements offer worry-free ongoing care for your equipment.</p>
+  <div class="note">Details of what’s included and what it costs are still being finalized. Send an inquiry and we’ll follow up with the current options.</div>
+  <div class="cta"><a class="btn btn-main" href="#contact" data-subject="Maintenance agreement inquiry">Ask about maintenance agreements</a><a class="btn btn-call" href="tel:+15705800709">Call (570) 580-0709</a></div>
+ </div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="p-about" data-title="About Stephen Short | Pocono Home Comfort, Poconos HVAC">
+ <section class="s"><div class="wrap two">
+  <div>
+   <h1>About Pocono Home Comfort</h1>
+   <p>Pocono Home Comfort is locally owned and operated by Stephen Short. He has worked in HVAC since 1999 and holds a Universal EPA certification.</p>
+   <p>Stephen also has a background in technical support and in teaching HVAC, which shapes how we work: find the problem, explain it clearly, and let you decide.</p>
+   <div class="cta"><a class="btn btn-main" href="#contact">Request service</a></div>
+  </div>
+  <div class="ph">
+  <img
+    src="stephen_owner_logo.jpg"
+    alt="Stephen Short, owner of Pocono Home Comfort"
+  >
+</div>
+</section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact" data-title="Contact and Service Area | Pocono Home Comfort, Poconos">
+ <section class="s"><div class="wrap">
+  <h1>Contact and service area</h1>
+  <div class="grid c3" style="margin-bottom:28px">
+   <div class="card"><h3>Phone</h3><p><a href="tel:+15705800709">(570) 580-0709</a></p></div>
+   <div class="card"><h3>Email</h3><p><a href="mailto:service@poconohomecomfort.com">service@poconohomecomfort.com</a></p></div>
+   <div class="card"><h3>Hours</h3><p>[Hours to be added]</p></div>
+  </div>
+  <p><strong>Service area:</strong> the Poconos. <span class="opt">Monroe County</span></p>
+  <div class="two form">
+   <div>
+    <h2>Request service</h2>
+    <div id="ok" role="status" tabindex="-1"><h3>Request received</h3><p>Thank you. We’ll contact you using your preferred method to arrange service. This is not a confirmed appointment.</p></div>
+    <!-- FORM DELIVERY: connect to your real form service by setting action and removing the demo handler in the script. Add that service's spam protection (CAPTCHA) too. -->
+    <form id="f" action="#" method="post" enctype="multipart/form-data">
+     <div class="hp" aria-hidden="true"><label>Leave blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
+     <label for="n">Name</label><input id="n" name="name" autocomplete="name" required>
+     <label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" required>
+     <label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required>
+     <label for="ad">Property address</label><input id="ad" name="address" autocomplete="street-address" required>
+     <label for="pr">What’s the problem?</label><textarea id="pr" name="problem" required></textarea>
+     <label for="cm">Preferred contact method</label>
+     <select id="cm" name="contact_method" required><option value="">Choose one</option><option>Phone call</option><option>Text message</option><option>Email</option></select>
+     <label for="up">Photo <span class="opt">(optional)</span></label><input id="up" name="photo" type="file" accept="image/*">
+     <div class="cta"><button class="btn btn-main" type="submit">Send request</button></div>
+    </form>
+   </div>
+   <aside class="note" style="align-self:start;margin-top:22px">Submitting a request does not confirm an appointment. We’ll contact you to arrange service. This form is not monitored continuously.</aside>
+  </div>
+ </div></section>
+</div>
+
+<!-- PRIVACY -->
+<div class="page" id="p-privacy" data-title="Privacy Notice | Pocono Home Comfort">
+ <section class="s"><div class="wrap">
+  <h1>Privacy notice</h1>
+  <p>When you submit a service request, we collect the name, phone number, email, property address, problem description, preferred contact method, and any photo you provide.</p>
+  <p>We use this information only to respond to your request, arrange and provide service, and follow up with you. We don’t sell it. If you’d like us to delete your information, contact us at the phone number or email on our contact page.</p>
+  <div class="note">Draft wording. Review it and add details about your form provider before publishing.</div>
+ </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+ <p><strong>Pocono Home Comfort</strong> &middot; Heating and air conditioning in the Poconos</p>
+ <p><a href="tel:+15705800709">(570) 580-0709</a> <a href="mailto:service@poconohomecomfort.com">service@poconohomecomfort.com</a> <a href="#privacy">Privacy notice</a></p>
+</div></footer>
+
+<div class="sticky">
+ <a class="btn btn-call" href="tel:+15705550100">Call now</a>
+ <a class="btn btn-main" href="#contact">Request service</a>
+</div>
+
+<script>
+(function(){
+ var pages=["home","services","maintenance","about","contact","privacy"];
+ var nav=document.getElementById("nav"),mb=document.getElementById("mb");
+ function show(){
+  var h=(location.hash||"#home").slice(1);if(pages.indexOf(h)<0)h="home";
+  pages.forEach(function(p){document.getElementById("p-"+p).classList.toggle("on",p===h)});
+  document.title=document.getElementById("p-"+h).getAttribute("data-title");
+  Array.prototype.forEach.call(nav.querySelectorAll("a"),function(a){
+   if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  nav.classList.remove("open");mb.setAttribute("aria-expanded","false");window.scrollTo(0,0);
+ }
+ window.addEventListener("hashchange",show);show();
+ mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+ var subj=document.querySelector("[data-subject]");
+ subj.addEventListener("click",function(){var t=document.getElementById("pr");if(!t.value)t.value="Maintenance agreement inquiry: "});
+ // DEMO HANDLER: shows the confirmation only. Remove when the form posts to a real service.
+ document.getElementById("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(this.elements.website.value)return;
+  this.style.display="none";var ok=document.getElementById("ok");ok.style.display="block";ok.focus();
+ });
+})();
+</script>
+</body>
+</html>
