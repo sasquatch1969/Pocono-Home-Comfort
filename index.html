@@ -187,6 +187,7 @@ nav a[aria-current="page"]{box-shadow:inset 0 -4px 0 var(--amber);padding-left:1
     alt="Stephen Short, owner of Pocono Home Comfort"
   >
 </div>
+</div>
 </section>
 </div>
 
@@ -248,68 +249,142 @@ nav a[aria-current="page"]{box-shadow:inset 0 -4px 0 var(--amber);padding-left:1
 </div></footer>
 
 <div class="sticky">
- <a class="btn btn-call" href="tel:+15705550100">Call now</a>
+ <a class="btn btn-call" href="tel:+15705800709">Call now</a>
  <a class="btn btn-main" href="#contact">Request service</a>
 </div>
 
 <script>
-(function(){
- var pages=["home","services","maintenance","about","contact","privacy"];
- var nav=document.getElementById("nav"),mb=document.getElementById("mb");
- function show(){
-  var h=(location.hash||"#home").slice(1);if(pages.indexOf(h)<0)h="home";
-  pages.forEach(function(p){document.getElementById("p-"+p).classList.toggle("on",p===h)});
-  document.title=document.getElementById("p-"+h).getAttribute("data-title");
-  Array.prototype.forEach.call(nav.querySelectorAll("a"),function(a){
-   if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  nav.classList.remove("open");mb.setAttribute("aria-expanded","false");window.scrollTo(0,0);
- }
- window.addEventListener("hashchange",show);show();
- mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
- var subj=document.querySelector("[data-subject]");
- subj.addEventListener("click",function(){var t=document.getElementById("pr");if(!t.value)t.value="Maintenance agreement inquiry: "});
-// FORMSPREE FORM SUBMISSION
-var form = document.getElementById("f");
-var success = document.getElementById("ok");
-var error = document.getElementById("form-error");
+(function () {
+    "use strict";
 
-form.addEventListener("submit", async function(e) {
-    e.preventDefault();
+    // PAGE NAVIGATION
+    var pages = ["home", "services", "maintenance", "about", "contact", "privacy"];
+    var nav = document.getElementById("nav");
+    var mb = document.getElementById("mb");
 
-    if (form.elements.website.value) return;
+    function show() {
+        var h = (location.hash || "#home").slice(1);
 
-    var button = form.querySelector('button[type="submit"]');
+        if (pages.indexOf(h) === -1) {
+            h = "home";
+        }
 
-    button.disabled = true;
-    button.textContent = "Sending...";
-    error.style.display = "none";
-
-    try {
-        var response = await fetch(form.action, {
-            method: "POST",
-            body: new FormData(form),
-            headers: {
-                "Accept": "application/json"
+        pages.forEach(function (p) {
+            var page = document.getElementById("p-" + p);
+            if (page) {
+                page.classList.toggle("on", p === h);
             }
         });
 
-        if (response.ok) {
-            form.style.display = "none";
-            success.style.display = "block";
-            success.focus();
-        } else {
-            error.style.display = "block";
-            button.disabled = false;
-            button.textContent = "Send request";
-        }
-     } catch (err) {
-        error.style.display = "block";
-        button.disabled = false;
-        button.textContent = "Send request";
-    }
-});
+        var activePage = document.getElementById("p-" + h);
 
-// Close the main JavaScript function
+        if (activePage) {
+            document.title = activePage.getAttribute("data-title");
+        }
+
+        if (nav) {
+            nav.querySelectorAll("a").forEach(function (a) {
+                if (a.getAttribute("href") === "#" + h) {
+                    a.setAttribute("aria-current", "page");
+                } else {
+                    a.removeAttribute("aria-current");
+                }
+            });
+
+            nav.classList.remove("open");
+        }
+
+        if (mb) {
+            mb.setAttribute("aria-expanded", "false");
+        }
+
+        window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", show);
+    show();
+
+    // MOBILE MENU
+    if (mb && nav) {
+        mb.addEventListener("click", function () {
+            var open = nav.classList.toggle("open");
+            mb.setAttribute("aria-expanded", String(open));
+        });
+    }
+
+    // MAINTENANCE AGREEMENT INQUIRY
+    var subj = document.querySelector("[data-subject]");
+
+    if (subj) {
+        subj.addEventListener("click", function () {
+            var textarea = document.getElementById("pr");
+
+            if (textarea && !textarea.value) {
+                textarea.value = "Maintenance agreement inquiry: ";
+            }
+        });
+    }
+
+    // FORMSPREE CONTACT FORM
+    var form = document.getElementById("f");
+    var success = document.getElementById("ok");
+    var error = document.getElementById("form-error");
+
+    if (form) {
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            // Spam protection
+            var honeypot = form.querySelector('[name="website"]');
+
+            if (honeypot && honeypot.value) {
+                return;
+            }
+
+            var button = form.querySelector('button[type="submit"]');
+
+            if (!button) return;
+
+            button.disabled = true;
+            button.textContent = "Sending...";
+
+            if (error) {
+                error.style.display = "none";
+            }
+
+            try {
+                var response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Formspree returned HTTP " + response.status);
+                }
+
+                form.style.display = "none";
+
+                if (success) {
+                    success.style.display = "block";
+                    success.focus();
+                }
+
+            } catch (err) {
+                console.error("Contact form submission failed:", err);
+
+                if (error) {
+                    error.style.display = "block";
+                }
+
+                button.disabled = false;
+                button.textContent = "Send request";
+            }
+        });
+    }
+
 })();
 </script>
 </body>
